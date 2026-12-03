@@ -1,0 +1,2 @@
+-- Arquivo de compatibilidade. Toda a configuração está consolidada em 00_setup_completo.sql.
+-- Execute 00_setup_completo.sql no SQL Editor do Supabase.

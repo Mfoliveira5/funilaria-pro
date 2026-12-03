@@ -1,0 +1,4 @@
+# A função valida o token e o perfil de administrador dentro do próprio código.
+# O verify_jwt do gateway fica desativado para permitir a requisição CORS de preflight.
+[functions.admin-create-user]
+verify_jwt = false

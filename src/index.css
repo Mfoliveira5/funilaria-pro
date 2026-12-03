@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-slate-200;
+  }
+
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply m-0 min-w-[320px] bg-slate-100 font-sans text-slate-900;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  button, a, input, select {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .label {
+    @apply mb-2 block text-sm font-semibold text-slate-700;
+  }
+
+  .input {
+    @apply block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-orange-100 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-700 focus:outline-none focus:ring-4 focus:ring-orange-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-slate-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+}
+
+/* Cupom térmico: sempre preto e branco e com fonte monoespaçada. */
+.cupom-termico {
+  box-sizing: border-box;
+  width: var(--cupom-largura);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 3mm;
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.cupom-termico[data-largura="58"] {
+  font-size: 10px;
+}
+
+.cupom-termico * {
+  box-sizing: border-box;
+  background: transparent !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+  box-shadow: none !important;
+  font-family: inherit !important;
+}
+
+@media print {
+  @page {
+    margin: 2mm;
+    size: auto;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  #cupom-termico,
+  #cupom-termico * {
+    visibility: visible !important;
+  }
+
+  #cupom-termico {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
